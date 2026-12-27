@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0C0E">
+  <title>Smart Battery Monitoring Station — Aastik Lamichhane</title>
+  <meta name="description" content="How I used Apple Shortcuts, Wi-Fi, and Bluetooth Low Energy to bring four battery readings to an ESP32 desk display.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top" class="project-page">
+  <a href="#main" class="skip">Skip to content</a>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+    <symbol id="github-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .72a11.5 11.5 0 0 0-3.637 22.41c.575.106.786-.25.786-.554 0-.274-.01-1.18-.016-2.14-3.2.697-3.874-1.357-3.874-1.357-.524-1.33-1.28-1.684-1.28-1.684-1.047-.715.08-.702.08-.702 1.156.08 1.767 1.186 1.767 1.186 1.027 1.76 2.695 1.251 3.352.957.104-.743.402-1.25.73-1.538-2.553-.29-5.239-1.277-5.239-5.683 0-1.255.449-2.282 1.184-3.087-.119-.29-.512-1.46.112-3.045 0 0 .966-.31 3.164 1.18a11 11 0 0 1 5.763 0c2.194-1.49 3.16-1.18 3.16-1.18.626 1.585.232 2.755.114 3.045.737.805 1.182 1.832 1.182 3.087 0 4.417-2.69 5.388-5.251 5.673.412.356.78 1.057.78 2.13 0 1.538-.014 2.776-.014 3.158 0 .306.208.667.792.554A11.5 11.5 0 0 0 12 .72Z"/>
+    </symbol>
+  </svg>
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="home" href="index.html">Aastik Lamichhane</a>
+      <nav aria-label="Main">
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#involvement">Involvement</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article>
+      <div class="detail-intro featured">
+        <div class="detail-heading">
+          <a href="index.html#projects" class="eyebrow">Back to projects</a>
+          <h1>Smart Battery Monitoring Station</h1>
+          <ul class="tech" aria-label="Technologies">
+            <li>ESP32</li><li>OLED</li><li>Embedded C++</li><li>Wi-Fi</li><li>BLE</li>
+          </ul>
+        </div>
+        <img class="project-photo" width="3024" height="4032" src="assets/OLED_ESP32.jpeg"
+             alt="A powered ESP32 board beside an OLED showing battery readings for an iPhone, X20 case, iPad, and MacBook.">
+        <div class="detail-summary">
+          <p>During exams, I kept forgetting to charge my devices. I built a desk display that puts the battery levels of my MacBook Pro, iPad, iPhone, and Soundcore Sport X20 case on one screen.</p>
+          <a class="repo" href="https://github.com/Aastik43/smart-battery-monitoring-station">
+            <svg aria-hidden="true"><use href="#github-icon"/></svg>View battery monitor on GitHub
+          </a>
+        </div>
+      </div>
+
+      <section aria-labelledby="readings-title">
+        <h2 id="readings-title">From four devices to one display</h2>
+        <div class="detail-grid">
+          <div class="explanation">
+            <h3>Apple devices over Wi-Fi</h3>
+            <p>I set up Apple Shortcuts to send each device’s name and battery percentage to an HTTP server on the ESP32. My firmware checks both values, updates that device’s reading, and redraws the 128 × 64 OLED over I²C.</p>
+            <h3>The charging case over Bluetooth</h3>
+            <p>I requested the battery data over Bluetooth Low Energy and subscribed to GATT notifications. By comparing the response with the readings for the earbuds and case, I found the case level at byte index 11.</p>
+          </div>
+          <figure class="readings">
+            <table>
+              <caption>Soundcore Sport X20 response</caption>
+              <thead>
+                <tr><th scope="col">Device</th><th scope="col">Index</th><th scope="col">Byte</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Left earbud</th><td>9</td><td>0x05</td></tr>
+                <tr><th scope="row">Right earbud</th><td>10</td><td>0x05</td></tr>
+                <tr class="case-row"><th scope="row">Charging case</th><td>11</td><td>0x03</td></tr>
+              </tbody>
+            </table>
+            <figcaption>In this response, the case reported three bars. Byte positions start at zero.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="tradeoffs-title">
+        <h2 id="tradeoffs-title">Design trade-offs</h2>
+        <div class="entry">
+          <h3>Flash memory</h3>
+          <p>Adding Bluetooth alongside Wi-Fi made the firmware too large for the application partition. I freed up space by changing the flash layout and giving up over-the-air updates.</p>
+        </div>
+        <div class="entry">
+          <h3>Update timing</h3>
+          <p>My iPhone and iPad send a new reading every five percentage points. The ESP32 checks the case only at startup, so I press the EN button to refresh it. I’d like to make that check periodic without interrupting Wi-Fi.</p>
+        </div>
+      </section>
+    </article>
+    <div class="other-project">
+      <a href="index.html#projects">All projects</a>
+      <a href="mini-engineering-projects.html">Mini Engineering Projects</a>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap"><a href="index.html">Aastik Lamichhane</a><a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>

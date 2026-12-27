@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0C0E">
+  <title>Mini Engineering Projects — Aastik Lamichhane</title>
+  <meta name="description" content="My ESP32 resistance and continuity tester uses a voltage divider, a calibrated ADC, an OLED, and a buzzer.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top" class="project-page">
+  <a href="#main" class="skip">Skip to content</a>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+    <symbol id="github-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .72a11.5 11.5 0 0 0-3.637 22.41c.575.106.786-.25.786-.554 0-.274-.01-1.18-.016-2.14-3.2.697-3.874-1.357-3.874-1.357-.524-1.33-1.28-1.684-1.28-1.684-1.047-.715.08-.702.08-.702 1.156.08 1.767 1.186 1.767 1.186 1.027 1.76 2.695 1.251 3.352.957.104-.743.402-1.25.73-1.538-2.553-.29-5.239-1.277-5.239-5.683 0-1.255.449-2.282 1.184-3.087-.119-.29-.512-1.46.112-3.045 0 0 .966-.31 3.164 1.18a11 11 0 0 1 5.763 0c2.194-1.49 3.16-1.18 3.16-1.18.626 1.585.232 2.755.114 3.045.737.805 1.182 1.832 1.182 3.087 0 4.417-2.69 5.388-5.251 5.673.412.356.78 1.057.78 2.13 0 1.538-.014 2.776-.014 3.158 0 .306.208.667.792.554A11.5 11.5 0 0 0 12 .72Z"/>
+    </symbol>
+  </svg>
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="home" href="index.html">Aastik Lamichhane</a>
+      <nav aria-label="Main">
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#involvement">Involvement</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article>
+      <div class="detail-intro">
+        <div class="detail-heading">
+          <a href="index.html#projects" class="eyebrow">Back to projects</a>
+          <h1>Mini Engineering Projects</h1>
+          <ul class="tech" aria-label="Technologies">
+            <li>ESP32</li><li>OLED</li><li>Voltage divider</li><li>ADC</li>
+          </ul>
+        </div>
+        <img class="project-photo" width="1920" height="1080" src="assets/resistance-tester.jpg"
+             alt="A breadboard with two resistors, a round buzzer, and a small OLED showing a resistance reading in kilohms.">
+        <div class="detail-summary">
+          <p>I started this collection with an ESP32 resistance and continuity tester. The OLED shows the resistance, and a buzzer lets me check continuity without looking away from the circuit.</p>
+          <a class="repo" href="https://github.com/Aastik43/mini-engineering-projects">
+            <svg aria-hidden="true"><use href="#github-icon"/></svg>Browse mini projects on GitHub
+          </a>
+        </div>
+      </div>
+
+      <section aria-labelledby="calibration-title">
+        <h2 id="calibration-title">Calibrating the tester</h2>
+        <div class="detail-grid">
+          <div class="explanation">
+            <h3>Measuring resistance</h3>
+            <p>I paired the unknown resistor with a reference resistor in a voltage divider. The ESP32 reads the midpoint voltage on GPIO34. To calculate resistance, I used the values I measured for the supply and reference resistor, 3.35 V and 0.99 kΩ.</p>
+            <h3>Correcting the ADC readings</h3>
+            <p>I compared the ESP32’s voltage readings with a multimeter at three points. The ESP32 read high at the first two points and low at the third. I used two linear corrections, switching between them at 1.723 V.</p>
+          </div>
+          <figure class="readings">
+            <table>
+              <caption>Calibration measurements</caption>
+              <thead>
+                <tr><th scope="col">Resistor</th><th scope="col">ESP32</th><th scope="col">Multimeter</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">220 Ω</th><td>0.626 V</td><td>0.600 V</td></tr>
+                <tr><th scope="row">1 kΩ</th><td>1.723 V</td><td>1.710 V</td></tr>
+                <tr><th scope="row">10 kΩ</th><td>3.004 V</td><td>3.050 V</td></tr>
+              </tbody>
+            </table>
+            <figcaption>Each row compares the same voltage across two instruments before correction.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="limits-title">
+        <h2 id="limits-title">Continuity and open circuits</h2>
+        <div class="entry">
+          <h3>Setting the thresholds</h3>
+          <p>A jumper wire gave me a reading of 0.142 V. An open circuit measured 3.150 V. I set the buzzer to sound at or below 0.160 V and the OLED to show “Open/Out of range” at or above 3.130 V.</p>
+        </div>
+        <div class="entry">
+          <h3>Measurement range</h3>
+          <p>I designed the tester for disconnected, unpowered circuits. A very high resistance can look like an open circuit. I’d like to add selectable reference resistors so I can measure a wider range.</p>
+        </div>
+      </section>
+    </article>
+    <div class="other-project">
+      <a href="index.html#projects">All projects</a>
+      <a href="smart-battery-monitoring-station.html">Smart Battery Monitoring Station</a>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap"><a href="index.html">Aastik Lamichhane</a><a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>
