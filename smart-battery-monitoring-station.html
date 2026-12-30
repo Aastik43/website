@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0B0C0E">
   <title>Smart Battery Monitoring Station — Aastik Lamichhane</title>
-  <meta name="description" content="How I used Apple Shortcuts, Wi-Fi, and Bluetooth Low Energy to bring four battery readings to an ESP32 desk display.">
+  <meta name="description" content="I built a desk display that shows the battery levels of my MacBook Pro, iPad, iPhone and Soundcore Sport X20 charging case.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top" class="project-page">
@@ -19,7 +19,7 @@
     <div class="wrap header-row">
       <a class="home" href="index.html">Aastik Lamichhane</a>
       <nav aria-label="Main">
-        <a href="index.html#projects">Projects</a>
+        <a href="projects.html" aria-current="location">Projects</a>
         <a href="index.html#involvement">Involvement</a>
         <a href="index.html#skills">Skills</a>
         <a href="index.html#education">Education</a>
@@ -32,16 +32,16 @@
     <article>
       <div class="detail-intro featured">
         <div class="detail-heading">
-          <a href="index.html#projects" class="eyebrow">Back to projects</a>
+          <a href="projects.html" class="eyebrow">Back to projects</a>
           <h1>Smart Battery Monitoring Station</h1>
           <ul class="tech" aria-label="Technologies">
             <li>ESP32</li><li>OLED</li><li>Embedded C++</li><li>Wi-Fi</li><li>BLE</li>
           </ul>
         </div>
         <img class="project-photo" width="3024" height="4032" src="assets/OLED_ESP32.jpeg"
-             alt="A powered ESP32 board beside an OLED showing battery readings for an iPhone, X20 case, iPad, and MacBook.">
+             alt="Finished ESP32 and OLED display">
         <div class="detail-summary">
-          <p>During exams, I kept forgetting to charge my devices. I built a desk display that puts the battery levels of my MacBook Pro, iPad, iPhone, and Soundcore Sport X20 case on one screen.</p>
+          <p>During exam season, I would forget to charge my devices that were crucial in preparation. I built a desk display that shows the battery levels of my MacBook Pro, iPad, iPhone and Soundcore Sport X20 charging case.</p>
           <a class="repo" href="https://github.com/Aastik43/smart-battery-monitoring-station">
             <svg aria-hidden="true"><use href="#github-icon"/></svg>View battery monitor on GitHub
           </a>
@@ -49,19 +49,20 @@
       </div>
 
       <section aria-labelledby="readings-title">
-        <h2 id="readings-title">From four devices to one display</h2>
+        <h2 id="readings-title">Implementation</h2>
         <div class="detail-grid">
           <div class="explanation">
-            <h3>Apple devices over Wi-Fi</h3>
-            <p>I set up Apple Shortcuts to send each device’s name and battery percentage to an HTTP server on the ESP32. My firmware checks both values, updates that device’s reading, and redraws the 128 × 64 OLED over I²C.</p>
-            <h3>The charging case over Bluetooth</h3>
-            <p>I requested the battery data over Bluetooth Low Energy and subscribed to GATT notifications. By comparing the response with the readings for the earbuds and case, I found the case level at byte index 11.</p>
+            <h3>Wi-Fi Communication</h3>
+            <p>For iPad/Mac/iPhone, I created automations for a shortcut titled DEVICE_Battery. The shortcut sent an HTTP request to a server hosted by my ESP32.</p>
+            <p>The firmware validates the name of the device and its battery status by using the HTTP request. Then, it updates the corresponding battery variable for the device and displays the reading on the OLED.</p>
+            <h3>Bluetooth Communication</h3>
+            <p>I transmitted a request command to its write characteristic and subscribed to its notify characteristic. Then, I analyzed the returned data.</p>
           </div>
           <figure class="readings">
             <table>
-              <caption>Soundcore Sport X20 response</caption>
+              <caption>Soundcore Sport X20</caption>
               <thead>
-                <tr><th scope="col">Device</th><th scope="col">Index</th><th scope="col">Byte</th></tr>
+                <tr><th scope="col">Device</th><th scope="col">Index</th><th scope="col">Value</th></tr>
               </thead>
               <tbody>
                 <tr><th scope="row">Left earbud</th><td>9</td><td>0x05</td></tr>
@@ -69,25 +70,25 @@
                 <tr class="case-row"><th scope="row">Charging case</th><td>11</td><td>0x03</td></tr>
               </tbody>
             </table>
-            <figcaption>In this response, the case reported three bars. Byte positions start at zero.</figcaption>
+            <figcaption>The 03 value at index 11 matched the charging case's three-bar battery reading.</figcaption>
           </figure>
         </div>
       </section>
 
-      <section aria-labelledby="tradeoffs-title">
-        <h2 id="tradeoffs-title">Design trade-offs</h2>
+      <section aria-labelledby="limits-title">
+        <h2 id="limits-title">Limitations and Future Improvements</h2>
         <div class="entry">
-          <h3>Flash memory</h3>
-          <p>Adding Bluetooth alongside Wi-Fi made the firmware too large for the application partition. I freed up space by changing the flash layout and giving up over-the-air updates.</p>
+          <h3>Soundcore Sport X20</h3>
+          <p>X20 battery updating is not automated, you need to press EN button to update battery.</p>
         </div>
         <div class="entry">
-          <h3>Update timing</h3>
-          <p>My iPhone and iPad send a new reading every five percentage points. The ESP32 checks the case only at startup, so I press the EN button to refresh it. I’d like to make that check periodic without interrupting Wi-Fi.</p>
+          <h3>iPad and iPhone</h3>
+          <p>Since my iPad and iPhone were outdated, the shortcut automation only happens every 5%.</p>
         </div>
       </section>
     </article>
     <div class="other-project">
-      <a href="index.html#projects">All projects</a>
+      <a href="projects.html">All projects</a>
       <a href="mini-engineering-projects.html">Mini Engineering Projects</a>
     </div>
   </main>

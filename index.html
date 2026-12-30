@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0B0C0E">
   <title>Aastik Lamichhane — Electrical Engineering Student at the University of Florida</title>
-  <meta name="description" content="I’m Aastik Lamichhane, an electrical engineering student at the University of Florida. See my ESP32 projects, circuit prototypes, and engineering experience.">
+  <meta name="description" content="I’m Aastik, an electrical engineering student at the University of Florida. I build embedded systems and prototype circuits. I’m especially interested in PCB design and how chips work.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
@@ -26,7 +26,7 @@
     <div class="wrap header-row">
       <a class="home" href="#top">Aastik Lamichhane</a>
       <nav aria-label="Main">
-        <a href="#projects">Projects</a>
+        <a href="projects.html">Projects</a>
         <a href="#involvement">Involvement</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
@@ -41,13 +41,15 @@
         <div class="intro-text">
           <p class="eyebrow">Electrical Engineering Student</p>
           <h1>Aastik Lamichhane</h1>
-          <p class="university">University of Florida <span>B.S. expected May 2029</span></p>
-          <p class="summary">I build embedded systems and prototype circuits. I’m especially interested in PCB design, semiconductors, and chip design.</p>
+          <p class="university">University of Florida <span>B.S. expected May 2029</span><span class="gpa">3.91 GPA</span></p>
+          <p class="summary">I build embedded systems and prototype circuits. I’m especially interested in PCB design and how chips work.</p>
           <div class="actions">
-            <a class="primary" href="#projects">View projects</a>
-            <!-- [PUBLIC_RESUME_PDF] Only add a reviewed, public copy. Never upload the private résumé.
-            <a class="secondary" href="assets/aastik-lamichhane-resume.pdf">View résumé</a>
-            -->
+            <a class="primary" href="projects.html">View projects</a>
+            <a class="secondary" href="assets/aastik-lamichhane-resume.pdf" target="_blank" rel="noopener" type="application/pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2.5H6A1.5 1.5 0 0 0 4.5 4v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8Z"/><path d="M14 2.5V8h5.5M8 12h8M8 16h6"/>
+              </svg>View résumé
+            </a>
             <div class="socials">
               <a href="https://github.com/Aastik43" aria-label="Aastik on GitHub" title="GitHub">
                 <svg aria-hidden="true"><use href="#github-icon"/></svg>
@@ -62,47 +64,30 @@
           </div>
         </div>
         <div class="portrait">
-          <img src="assets/aastik-lamichhane.png" width="1112" height="1638" alt="Aastik Lamichhane in a black tuxedo and bow tie.">
+          <img src="assets/aastik-lamichhane.png" width="1112" height="1638" alt="Aastik Lamichhane">
         </div>
       </div>
     </div>
 
     <section class="wrap" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
+      <div class="section-title">
+        <h2 id="projects-title">Featured project</h2>
+        <a href="projects.html">All projects</a>
+      </div>
 
       <!-- PROJECT: Smart Battery Monitoring Station -->
       <article class="project featured">
         <img class="project-photo" width="3024" height="4032" src="assets/OLED_ESP32.jpeg"
-             alt="A powered ESP32 board beside an OLED showing battery readings for an iPhone, X20 case, iPad, and MacBook.">
+             alt="Finished ESP32 and OLED display">
         <div class="project-text">
           <h3>Smart Battery Monitoring Station</h3>
           <ul class="tech" aria-label="Technologies">
             <li>ESP32</li><li>OLED</li><li>Embedded C++</li><li>Wi-Fi</li><li>BLE</li>
           </ul>
-          <p>I built one display for my MacBook Pro, iPad, iPhone, and Soundcore Sport X20 charging case. Apple Shortcuts sends updates over Wi-Fi. I decoded the case’s Bluetooth response so the ESP32 can read its charge at startup.</p>
+          <p>I built a desk display that shows the battery levels of my MacBook Pro, iPad, iPhone and Soundcore Sport X20 charging case. Apple Shortcuts sends updates over Wi-Fi to an HTTP server on the ESP32. I decoded the Bluetooth Low Energy response so the ESP32 can read the case level at startup.</p>
           <div class="project-links">
             <a class="project-link" href="smart-battery-monitoring-station.html" aria-label="View project — Smart Battery Monitoring Station">View project</a>
             <a class="repo" href="https://github.com/Aastik43/smart-battery-monitoring-station" aria-label="View battery monitor on GitHub">
-              <svg aria-hidden="true"><use href="#github-icon"/></svg>GitHub
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT: Mini Engineering Projects -->
-      <article class="project">
-        <!-- [MINI_PROJECT_PHOTO] Current still comes from the tester's demo.mp4. Replace with a dedicated photo when supplied. -->
-        <img class="project-photo" width="1920" height="1080" loading="lazy" src="assets/resistance-tester.jpg"
-             alt="A breadboard with two resistors, a round buzzer, and a small OLED showing a resistance reading in kilohms.">
-        <div class="project-text">
-          <h3>Mini Engineering Projects</h3>
-          <ul class="tech" aria-label="Technologies">
-            <li>ESP32</li><li>OLED</li><li>Voltage divider</li><li>ADC</li>
-          </ul>
-          <p>My first build in this collection is an ESP32 resistance and continuity tester. I calibrated it against a multimeter, displayed resistance on an OLED, and added a buzzer to signal continuity.</p>
-          <div class="project-links">
-            <a class="project-link" href="mini-engineering-projects.html" aria-label="View project — Mini Engineering Projects">View project</a>
-            <a class="repo" href="https://github.com/Aastik43/mini-engineering-projects" aria-label="Browse mini projects on GitHub">
               <svg aria-hidden="true"><use href="#github-icon"/></svg>GitHub
             </a>
           </div>
@@ -119,7 +104,7 @@
         </div>
         <div>
           <h4>Electrical Engineering Team Member</h4>
-          <p>I completed introductory training in battery configurations, electrical power, wiring harnesses, CAN bus communication, sensor sampling, and PCB layer structure. I also started learning Altium Designer.</p>
+          <p>Completed introductory training covering battery configurations, electrical power, wiring harnesses, CAN bus communication, sensor sampling, and PCB layer structure. Gained introductory skills in Altium Designer.</p>
         </div>
       </article>
       <article class="entry">
@@ -128,8 +113,8 @@
           <p class="date"><time datetime="2026-09">September 2026</time>–present</p>
         </div>
         <div>
-          <h4>Student Member, OPS program</h4>
-          <p>I built pull-up and pull-down LED circuits on an Arduino-powered breadboard and practiced soldering, digital logic, and Arduino programming.</p>
+          <h4>Member &amp; Open Space Project Member (OPS)</h4>
+          <p>Designed pull-up and pull-down LED circuits on an Arduino-powered breadboard. Learned foundational skills in soldering, digital logic, and Arduino programming through numerous electronic projects.</p>
         </div>
       </article>
     </section>
@@ -138,24 +123,39 @@
       <h2 id="skills-title">Technical skills</h2>
       <dl>
         <div><dt>Programming</dt><dd>Embedded C++, Java</dd></div>
-        <div><dt>Embedded systems and tools</dt><dd>ESP32, Arduino, Arduino IDE, Altium Designer (introductory)</dd></div>
-        <div><dt>Electronics</dt><dd>Analog and digital circuit design, digital logic, voltage dividers, circuit analysis, breadboarding, soldering, PCB assembly</dd></div>
-        <div><dt>Measurement</dt><dd>Analog-to-digital conversion (ADC), experimental measurement and calibration</dd></div>
-        <div><dt>Connectivity</dt><dd>Internet of Things (IoT), Wi-Fi, Bluetooth Low Energy (BLE) and GATT, HTTP server implementation, API integration, proprietary protocol analysis</dd></div>
-        <div><dt>Automation and other tools</dt><dd>Cross-device automation, Apple Shortcuts, generative AI</dd></div>
+        <div><dt>Embedded systems</dt><dd>ESP32, Arduino, IoT, I²C, Bluetooth Low Energy (BLE)</dd></div>
+        <div><dt>Electronics</dt><dd>Altium Designer, circuit analysis, PCB assembly, soldering</dd></div>
       </dl>
     </section>
 
     <section class="wrap" id="education" aria-labelledby="education-title">
       <h2 id="education-title">Education</h2>
       <div class="entry">
-        <h3>University of Florida</h3>
+        <div>
+          <h3>University of Florida</h3>
+          <p class="date">Expected <time datetime="2029-05">May 2029</time></p>
+        </div>
         <div>
           <p class="degree">Bachelor of Science in Electrical Engineering</p>
-          <p>Expected graduation in <time datetime="2029-05">May 2029</time></p>
-          <!-- [UF_GPA] Use only a confirmed University of Florida GPA. -->
-          <!-- [COURSEWORK] Add confirmed coursework here. -->
-          <!-- [HONORS_AND_AWARDS] Add confirmed honors and awards here. -->
+          <p>GPA: 3.91 / 4.00</p>
+          <!-- [COURSEWORK] WRITE HERE [Relevant coursework] -->
+          <!-- [HONORS_AND_AWARDS] WRITE HERE [Honors and awards] -->
+        </div>
+      </div>
+      <div class="entry">
+        <div>
+          <h3>James S. Rickards High School</h3>
+          <p class="date"><time datetime="2026-05">May 2026</time></p>
+        </div>
+        <div class="diplomas">
+          <div>
+            <p class="degree">International Baccalaureate Diploma</p>
+            <p>Unweighted GPA: 3.912 / 4.00</p>
+          </div>
+          <div>
+            <p class="degree">High School Diploma</p>
+            <p>Unweighted GPA: 3.912 / 4.00</p>
+          </div>
         </div>
       </div>
     </section>
@@ -163,11 +163,10 @@
     <section id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <h2 id="contact-title">Contact</h2>
-        <p>Interested in my projects or have an internship or research opportunity? Email me.</p>
-        <a class="email" href="mailto:aastiklamichhane218@gmail.com">aastiklamichhane218@gmail.com</a>
         <div class="profile-links">
           <a href="https://github.com/Aastik43"><svg aria-hidden="true"><use href="#github-icon"/></svg>GitHub</a>
           <a href="https://www.linkedin.com/in/aastik-lamichhane-84988130b/"><svg aria-hidden="true"><use href="#linkedin-icon"/></svg>LinkedIn</a>
+          <a href="mailto:aastiklamichhane218@gmail.com"><svg aria-hidden="true"><use href="#email-icon"/></svg>Email</a>
         </div>
       </div>
     </section>

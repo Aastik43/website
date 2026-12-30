@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0C0E">
+  <title>Projects — Aastik Lamichhane</title>
+  <meta name="description" content="Smart Battery Monitoring Station · Mini Engineering Projects · Aastik Lamichhane">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top" class="projects-index">
+  <a href="#main" class="skip">Skip to content</a>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+    <symbol id="github-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .72a11.5 11.5 0 0 0-3.637 22.41c.575.106.786-.25.786-.554 0-.274-.01-1.18-.016-2.14-3.2.697-3.874-1.357-3.874-1.357-.524-1.33-1.28-1.684-1.28-1.684-1.047-.715.08-.702.08-.702 1.156.08 1.767 1.186 1.767 1.186 1.027 1.76 2.695 1.251 3.352.957.104-.743.402-1.25.73-1.538-2.553-.29-5.239-1.277-5.239-5.683 0-1.255.449-2.282 1.184-3.087-.119-.29-.512-1.46.112-3.045 0 0 .966-.31 3.164 1.18a11 11 0 0 1 5.763 0c2.194-1.49 3.16-1.18 3.16-1.18.626 1.585.232 2.755.114 3.045.737.805 1.182 1.832 1.182 3.087 0 4.417-2.69 5.388-5.251 5.673.412.356.78 1.057.78 2.13 0 1.538-.014 2.776-.014 3.158 0 .306.208.667.792.554A11.5 11.5 0 0 0 12 .72Z"/>
+    </symbol>
+    <symbol id="linkedin-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M20.45 1.5H3.55A2.05 2.05 0 0 0 1.5 3.55v16.9c0 1.13.92 2.05 2.05 2.05h16.9c1.13 0 2.05-.92 2.05-2.05V3.55c0-1.13-.92-2.05-2.05-2.05ZM7.81 19.42H4.67V9.32h3.14ZM6.24 7.94a1.82 1.82 0 1 1 0-3.64 1.82 1.82 0 0 1 0 3.64Zm13.19 11.48h-3.14v-4.91c0-1.17-.02-2.67-1.63-2.67-1.64 0-1.89 1.27-1.89 2.59v4.99H9.64V9.32h3v1.38h.04c.42-.79 1.44-1.63 2.97-1.63 3.18 0 3.78 2.09 3.78 4.82Z"/>
+    </symbol>
+    <symbol id="email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+      <rect x="1.9" y="4.2" width="20.2" height="15.6" rx="2.3"/>
+      <path d="m2.6 5.3 8.22 6.32a1.97 1.97 0 0 0 2.36 0L21.4 5.3"/>
+    </symbol>
+  </svg>
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="home" href="index.html">Aastik Lamichhane</a>
+      <nav aria-label="Main">
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="index.html#involvement">Involvement</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap all-projects">
+      <h1>Projects</h1>
+
+      <!-- PROJECT: Smart Battery Monitoring Station -->
+      <article class="project featured">
+        <img class="project-photo" width="3024" height="4032" src="assets/OLED_ESP32.jpeg"
+             alt="Finished ESP32 and OLED display">
+        <div class="project-text">
+          <h2>Smart Battery Monitoring Station</h2>
+          <ul class="tech" aria-label="Technologies">
+            <li>ESP32</li><li>OLED</li><li>Embedded C++</li><li>Wi-Fi</li><li>BLE</li>
+          </ul>
+          <p>I built a desk display that shows the battery levels of my MacBook Pro, iPad, iPhone and Soundcore Sport X20 charging case. Apple Shortcuts sends updates over Wi-Fi to an HTTP server on the ESP32. I decoded the Bluetooth Low Energy response so the ESP32 can read the case level at startup.</p>
+          <div class="project-links">
+            <a class="project-link" href="smart-battery-monitoring-station.html" aria-label="View project — Smart Battery Monitoring Station">View project</a>
+            <a class="repo" href="https://github.com/Aastik43/smart-battery-monitoring-station" aria-label="View battery monitor on GitHub">
+              <svg aria-hidden="true"><use href="#github-icon"/></svg>GitHub
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT: Mini Engineering Projects -->
+      <article class="project">
+        <!-- [MINI_PROJECT_PHOTO] Current still comes from the tester's demo.mp4. Replace with a dedicated photo when supplied. -->
+        <img class="project-photo" width="1920" height="1080" loading="lazy" src="assets/resistance-tester.jpg"
+             alt="ESP32 Resistance &amp; Continuity Tester">
+        <div class="project-text">
+          <h2>Mini Engineering Projects</h2>
+          <ul class="tech" aria-label="Technologies">
+            <li>ESP32</li><li>OLED</li><li>Voltage divider</li><li>ADC</li>
+          </ul>
+          <p>I built an ESP32-based system to calculate unknown resistance, displaying the measurement on an OLED. The system also includes a continuity tester that activates a buzzer when the circuit is continuous.</p>
+          <div class="project-links">
+            <a class="project-link" href="mini-engineering-projects.html" aria-label="View project — Mini Engineering Projects">View project</a>
+            <a class="repo" href="https://github.com/Aastik43/mini-engineering-projects" aria-label="Browse mini projects on GitHub">
+              <svg aria-hidden="true"><use href="#github-icon"/></svg>GitHub
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Contact</h2>
+        <div class="profile-links">
+          <a href="https://github.com/Aastik43"><svg aria-hidden="true"><use href="#github-icon"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/aastik-lamichhane-84988130b/"><svg aria-hidden="true"><use href="#linkedin-icon"/></svg>LinkedIn</a>
+          <a href="mailto:aastiklamichhane218@gmail.com"><svg aria-hidden="true"><use href="#email-icon"/></svg>Email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><a href="index.html">Aastik Lamichhane</a><a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>
